@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BKEUTY – Nền tảng thương mại điện tử mỹ phẩm cao cấp</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="img/logo.png" />
+  
+  <!-- SEO & Social Meta Tags -->
+  <meta name="description" content="Khám phá BKEUTY - Hệ sinh thái thương mại điện tử mỹ phẩm hiện đại tích hợp trợ lý ảo AI." />
+  <meta property="og:title" content="BKEUTY Showcase – Nâng tầm vẻ đẹp Việt" />
+  <meta property="og:description" content="Trải nghiệm mua sắm thông minh với công nghệ AI và kiến trúc Microservices đột phá." />
+  <meta property="og:image" content="img/logo.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="img/logo.png" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <div class="hero-bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <header class="header-nav reveal">
+    <div class="logo-container">
+      <img src="img/logo.png" alt="BKEUTY Logo" class="logo-img">
+    </div>
+    <div style="display: flex; gap: 12px; align-items: center;">
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Theme">
+        <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+      <div class="lang-switcher">
+        <button class="lang-btn active" onclick="switchLang('vi')">Tiếng Việt</button>
+        <button class="lang-btn" onclick="switchLang('en')">English</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-foreground reveal">
+      <div class="hero-chip-row">
+        <span class="hero-chip">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>
+          <span data-i18n="hero.chip1">Thương mại điện tử hiện đại</span>
+        </span>
+        <span class="hero-chip">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+          <span data-i18n="hero.chip2">Mỹ phẩm · AI · Microservices</span>
+        </span>
+      </div>
+
+      <div class="hero-caption">
+        <img src="img/logo.png" alt="BKEUTY" class="hero-logo">
+        <p class="hero-subtitle" data-i18n="hero.subtitle">Nâng tầm vẻ đẹp, trải nghiệm mua sắm thông minh với công nghệ AI hàng đầu.</p>
+      </div>
+
+      <div class="showcase-container reveal" style="transition-delay: 200ms;">
+        <img src="img/home.png" alt="BKEUTY Home" class="main-screenshot">
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS / INTEGRATIONS -->
+  <section class="partners reveal">
+    <p class="about-eyebrow" data-i18n="partners.title" style="margin-bottom: 24px;">Tích hợp hệ sinh thái</p>
+    <div class="partners-row">
+      <div class="partner-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        <span>Giao Hàng Nhanh</span>
+      </div>
+      <div class="partner-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+        <span>SePay QR</span>
+      </div>
+      <div class="partner-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><path d="M12 6a6 6 0 1 0 6 6 6 6 0 0 0-6-6zm0 10a4 4 0 1 1 4-4 4 4 0 0 1-4 4z"/></svg>
+        <span>Google Gemini AI</span>
+      </div>
+      <div class="partner-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Keycloak Auth</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section class="about" id="about">
+    <div class="about-inner">
+      <header class="about-header reveal">
+        <p class="about-eyebrow" data-i18n="about.eyebrow">01. Tổng quan dự án</p>
+        <h2 data-i18n="about.title">Hệ sinh thái mỹ phẩm số hóa</h2>
+        <p class="about-lead">
+          <strong class="highlight">BKEUTY</strong> <span data-i18n="about.lead">không chỉ là một trang web bán hàng, mà là một hệ thống microservices toàn diện tích hợp AI Assistant giúp người dùng tìm kiếm sản phẩm phù hợp nhất.</span>
+        </p>
+      </header>
+
+      <div class="about-stats reveal">
+        <div class="about-stat">
+          <strong data-i18n="stats.s1_v">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            &lt; 3 giây
+          </strong>
+          <span data-i18n="stats.s1_l">Thời gian phản hồi AI</span>
+        </div>
+        <div class="about-stat">
+          <strong data-i18n="stats.s2_v">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            Real-time
+          </strong>
+          <span data-i18n="stats.s2_l">Đồng bộ kho hàng</span>
+        </div>
+        <div class="about-stat">
+          <strong data-i18n="stats.s3_v">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
+            All-in-one
+          </strong>
+          <span data-i18n="stats.s3_l">Mua sắm · Tư vấn · Thanh toán</span>
+        </div>
+      </div>
+
+      <div class="about-grid-modern">
+        <div class="about-content reveal">
+          <article class="about-card" style="background: transparent; padding: 0; border: none;">
+            <h4 data-i18n="goals.title" style="margin-bottom: 24px;">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              Mục tiêu sản phẩm
+            </h4>
+            <ul style="gap: 20px;">
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="goals.l1">Tối ưu hóa quy trình mua sắm mỹ phẩm trực tuyến.</span>
+              </li>
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="goals.l2">Cung cấp giải pháp tư vấn da cá nhân hóa thông qua AI.</span>
+              </li>
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="goals.l3">Hệ thống backend microservices có khả năng mở rộng cao.</span>
+              </li>
+            </ul>
+            <div style="margin-top: 48px;">
+              <button class="btn-shift" onclick="document.getElementById('gallery-user').scrollIntoView({behavior: 'smooth'})">
+                <span data-i18n="cta.explore">Khám phá trải nghiệm</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+        <div class="about-visual reveal" style="transition-delay: 200ms;">
+          <img src="img/user_landing.png" alt="Product Detail" class="about-img-main">
+          <img src="img/chatbot_ui.png" alt="AI Chatbot" class="about-img-sub">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY SECTION (USER JOURNEY) -->
+  <section class="gallery" id="gallery-user">
+    <div class="about-inner">
+      <header class="about-header reveal">
+        <p class="about-eyebrow" data-i18n="gallery.user_eyebrow">02. Hành trình khách hàng</p>
+        <h2 data-i18n="gallery.user_title">Từ khám phá đến sở hữu sản phẩm</h2>
+      </header>
+    </div>
+
+    <div class="gallery-container reveal">
+      <div class="gallery-wrapper">
+        <div class="gallery-card">
+          <img src="img/user_landing.png" alt="Landing Page">
+          <div class="gallery-info">
+            <h3 data-i18n="gallery.user_landing_t">Landing Page</h3>
+            <p data-i18n="gallery.user_landing_p">Khám phá thương hiệu và các bộ sưu tập mỹ phẩm tiêu biểu.</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="img/user_register.png" alt="Register">
+          <div class="gallery-info">
+            <h3 data-i18n="gallery.user_reg_t">Đăng ký & Đăng nhập</h3>
+            <p data-i18n="gallery.user_reg_p">Hệ thống xác thực bảo mật tích hợp Keycloak Auth.</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="img/home.png" alt="Home Page">
+          <div class="gallery-info">
+            <h3 data-i18n="gallery.item0_t">Trang chủ BKEUTY</h3>
+            <p data-i18n="gallery.item0_p">Giao diện mua sắm mỹ phẩm hiện đại, cá nhân hóa trải nghiệm.</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="img/user_product_list.png" alt="Product List">
+          <div class="gallery-info">
+            <h3 data-i18n="gallery.user_list_t">Danh sách Sản phẩm</h3>
+            <p data-i18n="gallery.user_list_p">Bộ lọc thông minh theo thương hiệu, giá cả và loại da.</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="img/product_detail.png" alt="Product Detail">
+          <div class="gallery-info">
+            <h3 data-i18n="gallery.item3_t">Chi tiết sản phẩm</h3>
+            <p data-i18n="gallery.item3_p">Thông tin minh bạch, đánh giá thực tế và gợi ý liên quan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY SECTION (AI & CHECKOUT) -->
+  <section class="gallery">
+    <div class="about-inner">
+      <header class="about-header reveal">
+        <p class="about-eyebrow" data-i18n="gallery.ai_eyebrow">03. AI & Quy trình thanh toán</p>
+        <h2 data-i18n="gallery.ai_title">Trợ lý ảo thông minh & Thanh toán QR</h2>
+      </header>
+    </div>
+
+    <div class="gallery-container reveal">
+      <div class="gallery-wrapper">
+        <div class="gallery-card">
+          <img src="img/chatbot_ui.png" alt="AI Chatbot">
+          <div class="gallery-info">
+            <h3 data-i18n="gallery.item1_t">AI Chatbot Assistant</h3>
+            <p data-i18n="gallery.item1_p">Tư vấn sản phẩm cá nhân hóa dựa trên công nghệ Gemini AI.</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="img/user_cart.png" alt="Cart">
+          <div class="gallery-info">
+            <h3 data-i18n="gallery.user_cart_t">Giỏ hàng Thông minh</h3>
+            <p data-i18n="gallery.user_cart_p">Quản lý sản phẩm và áp dụng mã giảm giá tối ưu.</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="img/user_checkout_address.png" alt="Checkout">
+          <div class="gallery-info">
+            <h3 data-i18n="gallery.user_checkout_t">Địa chỉ nhận hàng</h3>
+            <p data-i18n="gallery.user_checkout_p">Tích hợp dịch vụ vận chuyển Giao Hàng Nhanh (GHN).</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="img/payment_qr.png" alt="QR Payment">
+          <div class="gallery-info">
+            <h3 data-i18n="gallery.item2_t">Thanh toán QR SePay</h3>
+            <p data-i18n="gallery.item2_p">Tự động xác nhận đơn hàng qua polling giao dịch thời gian thực.</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="img/user_checkout_success.png" alt="Success">
+          <div class="gallery-info">
+            <h3 data-i18n="gallery.user_success_t">Đặt hàng thành công</h3>
+            <p data-i18n="gallery.user_success_p">Quy trình hoàn tất đơn hàng nhanh chóng, minh bạch.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY SECTION (ADMIN OPS) -->
+  <section class="gallery">
+    <div class="about-inner">
+      <header class="about-header reveal">
+        <p class="about-eyebrow" data-i18n="gallery.admin_eyebrow">04. Quản trị hệ thống</p>
+        <h2 data-i18n="gallery.admin_title">Dashboard vận hành & Quản lý sản phẩm</h2>
+      </header>
+    </div>
+
+    <div class="gallery-container reveal">
+      <div class="gallery-wrapper">
+        <div class="gallery-card">
+          <img src="img/admin_dashboard.png" alt="Admin Dashboard">
+          <div class="gallery-info">
+            <h3 data-i18n="gallery.item4_t">Tổng quan doanh thu</h3>
+            <p data-i18n="gallery.item4_p">Phân tích dữ liệu trực quan giúp theo dõi hiệu quả kinh doanh.</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="img/admin_product_list.png" alt="Product Management">
+          <div class="gallery-info">
+            <h3 data-i18n="gallery.admin_prod_t">Quản lý Kho hàng</h3>
+            <p data-i18n="gallery.admin_prod_p">Giao diện quản lý danh mục sản phẩm và tồn kho chi tiết.</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="img/admin_product_step1.png" alt="Add Product">
+          <div class="gallery-info">
+            <h3 data-i18n="gallery.admin_add_t">Thêm mới sản phẩm</h3>
+            <p data-i18n="gallery.admin_add_p">Quy trình thêm sản phẩm đa bước (Multi-step) chuyên nghiệp.</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="img/admin_brand_list.png" alt="Brands">
+          <div class="gallery-info">
+            <h3 data-i18n="gallery.admin_brand_t">Quản lý Thương hiệu</h3>
+            <p data-i18n="gallery.admin_brand_p">Hệ thống quản trị danh sách thương hiệu và đối tác.</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="img/admin_promotion_list.png" alt="Promotions">
+          <div class="gallery-info">
+            <h3 data-i18n="gallery.admin_promo_t">Chiến dịch Khuyến mãi</h3>
+            <p data-i18n="gallery.admin_promo_p">Tạo và quản lý các mã giảm giá, chương trình ưu đãi linh hoạt.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY SECTION (ORDERS & ANALYTICS) -->
+  <section class="gallery">
+    <div class="about-inner">
+      <header class="about-header reveal">
+        <p class="about-eyebrow" data-i18n="gallery.report_eyebrow">05. Điều phối & Báo cáo</p>
+        <h2 data-i18n="gallery.report_title">Theo dõi vận đơn & Phân tích chuyên sâu</h2>
+      </header>
+    </div>
+
+    <div class="gallery-container reveal">
+      <div class="gallery-wrapper">
+        <div class="gallery-card">
+          <img src="img/admin_order_list.png" alt="Orders">
+          <div class="gallery-info">
+            <h3 data-i18n="gallery.admin_order_t">Quản lý Đơn hàng</h3>
+            <p data-i18n="gallery.admin_order_p">Theo dõi trạng thái và quy trình xử lý đơn hàng thời gian thực.</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="img/admin_order_detail.png" alt="Order Detail">
+          <div class="gallery-info">
+            <h3 data-i18n="gallery.admin_detail_t">Chi tiết vận đơn</h3>
+            <p data-i18n="gallery.admin_detail_p">Thông tin thanh toán, vận chuyển và lịch sử xử lý chi tiết.</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="img/admin_report_dashboard_overview.png" alt="Reports">
+          <div class="gallery-info">
+            <h3 data-i18n="gallery.admin_report_t">Báo cáo Thống kê</h3>
+            <p data-i18n="gallery.admin_report_p">Biểu đồ tăng trưởng doanh thu và phân tích hành vi khách hàng.</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="img/admin_report_dashboard_analytics.png" alt="Deep Analytics">
+          <div class="gallery-info">
+            <h3 data-i18n="gallery.admin_deep_t">Phân tích chuyên sâu</h3>
+            <p data-i18n="gallery.admin_deep_p">Dữ liệu chi tiết về sản phẩm bán chạy và hiệu quả marketing.</p>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="img/admin_report_excel_export.png" alt="Export">
+          <div class="gallery-info">
+            <h3 data-i18n="gallery.admin_export_t">Xuất dữ liệu Excel/PDF</h3>
+            <p data-i18n="gallery.admin_export_p">Hỗ trợ trích xuất dữ liệu phục vụ báo cáo và kế toán.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE SECTION -->
+  <section class="architecture">
+    <div class="about-inner">
+      <header class="about-header reveal">
+        <p class="about-eyebrow" data-i18n="arch.eyebrow">06. Kiến trúc hệ thống</p>
+        <h2 data-i18n="arch.title">Nền tảng Microservices hiện đại</h2>
+        <p class="about-lead" data-i18n="arch.lead">Hệ thống được xây dựng trên kiến trúc hướng sự kiện (Event-Driven) đảm bảo tính mở rộng và hiệu năng cao.</p>
+      </header>
+
+      <div class="arch-grid">
+        <div class="arch-item reveal">
+          <div class="arch-icon">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+          </div>
+          <h3 data-i18n="arch.s1_t">Microservices</h3>
+          <p data-i18n="arch.s1_p">Chia nhỏ hệ thống thành 8+ dịch vụ độc lập: Auth, Product, Order, Payment, Shipping...</p>
+        </div>
+        <div class="arch-item reveal" style="transition-delay: 100ms;">
+          <div class="arch-icon">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg>
+          </div>
+          <h3 data-i18n="arch.s2_t">Event-Driven</h3>
+          <p data-i18n="arch.s2_p">Sử dụng Apache Kafka để giao tiếp bất đồng bộ và triển khai Saga Pattern cho giao dịch phân tán.</p>
+        </div>
+        <div class="arch-item reveal" style="transition-delay: 200ms;">
+          <div class="arch-icon">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3 data-i18n="arch.s3_t">Security First</h3>
+          <p data-i18n="arch.s3_p">Bảo mật đa lớp với Keycloak OAuth2/OIDC, API Gateway và cơ chế mã hóa dữ liệu nhạy cảm.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS SECTION -->
+  <section class="design-process">
+    <div class="about-inner">
+      <h2 class="reveal" data-i18n="process.title" style="text-align: center; margin-bottom: 80px;">07. Quy trình phát triển</h2>
+      <div class="process-steps">
+        <div class="step reveal">
+          <h3 data-i18n="process.s1_h">Phân tích & Thiết kế</h3>
+          <span class="duration" data-i18n="process.s1_d">21 ngày</span>
+          <ul>
+            <li data-i18n="process.s1_l1">Thiết kế ERD microservices (8+ dịch vụ).</li>
+            <li data-i18n="process.s1_l2">Xây dựng Design System chuyên nghiệp.</li>
+          </ul>
+        </div>
+        <div class="step reveal" style="transition-delay: 100ms;">
+          <h3 data-i18n="process.s2_h">Xây dựng Backend</h3>
+          <span class="duration" data-i18n="process.s2_d">30 ngày</span>
+          <ul>
+            <li data-i18n="process.s2_l1">Triển khai Spring Boot Microservices.</li>
+            <li data-i18n="process.s2_l2">Cấu hình Keycloak, Kafka & API Gateway.</li>
+          </ul>
+        </div>
+        <div class="step reveal" style="transition-delay: 200ms;">
+          <h3 data-i18n="process.s3_h">Phát triển Frontend</h3>
+          <span class="duration" data-i18n="process.s3_d">25 ngày</span>
+          <ul>
+            <li data-i18n="process.s3_l1">Xây dựng User App (React + Vite).</li>
+            <li data-i18n="process.s3_l2">Tối ưu hóa Performance & Trải nghiệm.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="project-cta reveal">
+    <img src="img/logo.png" alt="BKEUTY" class="footer-logo">
+    <p class="project-cta-subtitle" data-i18n="footer.subtitle">Nâng tầm vẻ đẹp của bạn ngay hôm nay!</p>
+    <div class="project-cta-contacts">
+      <span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        @bkeuty-dev
+      </span>
+      <span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        bkeuty@gmail.com
+      </span>
+    </div>
+  </section>
+
+  <script>
+    const translations = {
+      vi: {
+        "hero.chip1": "Thương mại điện tử hiện đại",
+        "hero.chip2": "Mỹ phẩm · AI · Microservices",
+        "hero.subtitle": "Nâng tầm vẻ đẹp, trải nghiệm mua sắm thông minh với công nghệ AI hàng đầu.",
+        "partners.title": "Tích hợp hệ sinh thái",
+        "about.eyebrow": "01. Tổng quan dự án",
+        "about.title": "Hệ sinh thái mỹ phẩm số hóa",
+        "about.lead": "không chỉ là một trang web bán hàng, mà là một hệ thống microservices toàn diện tích hợp AI Assistant giúp người dùng tìm kiếm sản phẩm phù hợp nhất.",
+        "stats.s1_v": "<svg class='icon' viewBox='0 0 24 24' fill='none' stroke='currentColor'><polygon points='13 2 3 14 12 14 11 22 21 10 12 10 13 2'/></svg> &lt; 3 giây",
+        "stats.s1_l": "Thời gian phản hồi AI",
+        "stats.s2_v": "<svg class='icon' viewBox='0 0 24 24' fill='none' stroke='currentColor'><path d='M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8'/><path d='M3 3v5h5'/></svg> Real-time",
+        "stats.s2_l": "Đồng bộ kho hàng",
+        "stats.s3_v": "<svg class='icon' viewBox='0 0 24 24' fill='none' stroke='currentColor'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 12 12 17 22 12'/><polyline points='2 17 12 22 22 17'/></svg> All-in-one",
+        "stats.s3_l": "Mua sắm · Tư vấn · Thanh toán",
+        "goals.title": "<svg class='icon' viewBox='0 0 24 24' fill='none' stroke='currentColor'><circle cx='12' cy='12' r='10'/><circle cx='12' cy='12' r='6'/><circle cx='12' cy='12' r='2'/></svg> Mục tiêu sản phẩm",
+        "goals.l1": "Tối ưu hóa quy trình mua sắm mỹ phẩm trực tuyến.",
+        "goals.l2": "Cung cấp giải pháp tư vấn da cá nhân hóa thông qua AI.",
+        "goals.l3": "Hệ thống backend microservices có khả năng mở rộng cao.",
+        "cta.explore": "Khám phá trải nghiệm",
+        "gallery.user_eyebrow": "02. Hành trình khách hàng",
+        "gallery.user_title": "Từ khám phá đến sở hữu sản phẩm",
+        "gallery.user_landing_t": "Landing Page",
+        "gallery.user_landing_p": "Khám phá thương hiệu và các bộ sưu tập mỹ phẩm tiêu biểu.",
+        "gallery.user_reg_t": "Đăng ký & Đăng nhập",
+        "gallery.user_reg_p": "Hệ thống xác thực bảo mật tích hợp Keycloak Auth.",
+        "gallery.item0_t": "Trang chủ BKEUTY",
+        "gallery.item0_p": "Giao diện mua sắm mỹ phẩm hiện đại, cá nhân hóa trải nghiệm.",
+        "gallery.user_list_t": "Danh sách Sản phẩm",
+        "gallery.user_list_p": "Bộ lọc thông minh theo thương hiệu, giá cả và loại da.",
+        "gallery.item3_t": "Chi tiết sản phẩm",
+        "gallery.item3_p": "Thông tin minh bạch, đánh giá thực tế và gợi ý liên quan.",
+        "gallery.ai_eyebrow": "03. AI & Quy trình thanh toán",
+        "gallery.ai_title": "Trợ lý ảo thông minh & Thanh toán QR",
+        "gallery.item1_t": "AI Chatbot Assistant",
+        "gallery.item1_p": "Tư vấn sản phẩm cá nhân hóa dựa trên công nghệ Gemini AI.",
+        "gallery.user_cart_t": "Giỏ hàng Thông minh",
+        "gallery.user_cart_p": "Quản lý sản phẩm và áp dụng mã giảm giá tối ưu.",
+        "gallery.user_checkout_t": "Địa chỉ nhận hàng",
+        "gallery.user_checkout_p": "Tích hợp dịch vụ vận chuyển Giao Hàng Nhanh (GHN).",
+        "gallery.item2_t": "Thanh toán QR SePay",
+        "gallery.item2_p": "Tự động xác nhận đơn hàng qua polling giao dịch thời gian thực.",
+        "gallery.user_success_t": "Đặt hàng thành công",
+        "gallery.user_success_p": "Quy trình hoàn tất đơn hàng nhanh chóng, minh bạch.",
+        "gallery.admin_eyebrow": "04. Quản trị hệ thống",
+        "gallery.admin_title": "Dashboard vận hành & Quản lý sản phẩm",
+        "gallery.item4_t": "Tổng quan doanh thu",
+        "gallery.item4_p": "Phân tích dữ liệu trực quan giúp theo dõi hiệu quả kinh doanh.",
+        "gallery.admin_prod_t": "Quản lý Kho hàng",
+        "gallery.admin_prod_p": "Giao diện quản lý danh mục sản phẩm và tồn kho chi tiết.",
+        "gallery.admin_add_t": "Thêm mới sản phẩm",
+        "gallery.admin_add_p": "Quy trình thêm sản phẩm đa bước (Multi-step) chuyên nghiệp.",
+        "gallery.admin_brand_t": "Quản lý Thương hiệu",
+        "gallery.admin_brand_p": "Hệ thống quản trị danh sách thương hiệu và đối tác.",
+        "gallery.admin_promo_t": "Chiến dịch Khuyến mãi",
+        "gallery.admin_promo_p": "Tạo và quản lý các mã giảm giá, chương trình ưu đãi linh hoạt.",
+        "gallery.report_eyebrow": "05. Điều phối & Báo cáo",
+        "gallery.report_title": "Theo dõi vận đơn & Phân tích chuyên sâu",
+        "gallery.admin_order_t": "Quản lý Đơn hàng",
+        "gallery.admin_order_p": "Theo dõi trạng thái và quy trình xử lý đơn hàng thời gian thực.",
+        "gallery.admin_detail_t": "Chi tiết vận đơn",
+        "gallery.admin_detail_p": "Thông tin thanh toán, vận chuyển và lịch sử xử lý chi tiết.",
+        "gallery.admin_report_t": "Báo cáo Thống kê",
+        "gallery.admin_report_p": "Biểu đồ tăng trưởng doanh thu và phân tích hành vi khách hàng.",
+        "gallery.admin_deep_t": "Phân tích chuyên sâu",
+        "gallery.admin_deep_p": "Dữ liệu chi tiết về sản phẩm bán chạy và hiệu quả marketing.",
+        "gallery.admin_export_t": "Xuất dữ liệu Excel/PDF",
+        "gallery.admin_export_p": "Hỗ trợ trích xuất dữ liệu phục vụ báo cáo và kế toán.",
+        "arch.eyebrow": "06. Kiến trúc hệ thống",
+        "arch.title": "Nền tảng Microservices hiện đại",
+        "arch.lead": "Hệ thống được xây dựng trên kiến trúc hướng sự kiện (Event-Driven) đảm bảo tính mở rộng và hiệu năng cao.",
+        "arch.s1_t": "Microservices",
+        "arch.s1_p": "Chia nhỏ hệ thống thành 8+ dịch vụ độc lập: Auth, Product, Order, Payment, Shipping...",
+        "arch.s2_t": "Event-Driven",
+        "arch.s2_p": "Sử dụng Apache Kafka để giao tiếp bất đồng bộ và triển khai Saga Pattern cho giao dịch phân tán.",
+        "arch.s3_t": "Security First",
+        "arch.s3_p": "Bảo mật đa lớp với Keycloak OAuth2/OIDC, API Gateway và cơ chế mã hóa dữ liệu nhạy cảm.",
+        "process.title": "07. Quy trình phát triển",
+        "process.s1_h": "Phân tích & Thiết kế",
+        "process.s1_d": "21 ngày",
+        "process.s1_l1": "Thiết kế ERD microservices (8+ dịch vụ).",
+        "process.s1_l2": "Xây dựng Design System chuyên nghiệp.",
+        "process.s2_h": "Xây dựng Backend",
+        "process.s2_d": "30 ngày",
+        "process.s2_l1": "Triển khai Spring Boot Microservices.",
+        "process.s2_l2": "Cấu hình Keycloak, Kafka & API Gateway.",
+        "process.s3_h": "Phát triển Frontend",
+        "process.s3_d": "25 ngày",
+        "process.s3_l1": "Xây dựng User App (React + Vite).",
+        "process.s3_l2": "Tối ưu hóa Performance & Trải nghiệm.",
+        "footer.subtitle": "Nâng tầm vẻ đẹp của bạn ngay hôm nay!"
+      },
+      en: {
+        "hero.chip1": "Modern E-commerce",
+        "hero.chip2": "Beauty · AI · Microservices",
+        "hero.subtitle": "Elevating beauty, smart shopping experience with leading AI technology.",
+        "partners.title": "Ecosystem Integration",
+        "about.eyebrow": "01. Project Overview",
+        "about.title": "Digital beauty ecosystem",
+        "about.lead": "is not just a shopping website, but a comprehensive microservices system integrated with AI Assistant to help users find the most suitable products.",
+        "stats.s1_v": "<svg class='icon' viewBox='0 0 24 24' fill='none' stroke='currentColor'><polygon points='13 2 3 14 12 14 11 22 21 10 12 10 13 2'/></svg> < 3 seconds",
+        "stats.s1_l": "AI Response Time",
+        "stats.s2_v": "<svg class='icon' viewBox='0 0 24 24' fill='none' stroke='currentColor'><path d='M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8'/><path d='M3 3v5h5'/></svg> Real-time",
+        "stats.s2_l": "Stock Sync",
+        "stats.s3_v": "<svg class='icon' viewBox='0 0 24 24' fill='none' stroke='currentColor'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 12 12 17 22 12'/><polyline points='2 17 12 22 22 17'/></svg> All-in-one",
+        "stats.s3_l": "Shopping · AI Consultant · Payment",
+        "goals.title": "<svg class='icon' viewBox='0 0 24 24' fill='none' stroke='currentColor'><circle cx='12' cy='12' r='10'/><circle cx='12' cy='12' r='6'/><circle cx='12' cy='12' r='2'/></svg> Product Goals",
+        "goals.l1": "Optimize the online cosmetic shopping process.",
+        "goals.l2": "Provide personalized skin consultation solutions through AI.",
+        "goals.l3": "Build a highly scalable microservices backend system.",
+        "cta.explore": "Explore Experience",
+        "gallery.user_eyebrow": "02. Customer Journey",
+        "gallery.user_title": "From discovery to product ownership",
+        "gallery.user_landing_t": "Landing Page",
+        "gallery.user_landing_p": "Discover brand and key cosmetic collections.",
+        "gallery.user_reg_t": "Auth & Login",
+        "gallery.user_reg_p": "Secure authentication system integrated with Keycloak.",
+        "gallery.item0_t": "BKEUTY Home",
+        "gallery.item0_p": "Modern shopping interface with personalized experience.",
+        "gallery.user_list_t": "Product List",
+        "gallery.user_list_p": "Smart filtering by brand, price, and skin type.",
+        "gallery.item3_t": "Product Details",
+        "gallery.item3_p": "Transparent info, real reviews, and related suggestions.",
+        "gallery.ai_eyebrow": "03. AI & Checkout Flow",
+        "gallery.ai_title": "Smart Assistant & QR Payment",
+        "gallery.item1_t": "AI Chatbot Assistant",
+        "gallery.item1_p": "Personalized consultation based on Gemini AI technology.",
+        "gallery.user_cart_t": "Smart Cart",
+        "gallery.user_cart_p": "Manage products and apply optimized discounts.",
+        "gallery.user_checkout_t": "Shipping Address",
+        "gallery.user_checkout_p": "Integrated with GHN (Fast Delivery) service.",
+        "gallery.item2_t": "SePay QR Payment",
+        "gallery.item2_p": "Automatic confirmation via real-time transaction polling.",
+        "gallery.user_success_t": "Order Success",
+        "gallery.user_success_p": "Quick, transparent order completion process.",
+        "gallery.admin_eyebrow": "04. System Administration",
+        "gallery.admin_title": "Operations Dashboard & Product Management",
+        "gallery.item4_t": "Revenue Overview",
+        "gallery.item4_p": "Visual analytics to track business performance.",
+        "gallery.admin_prod_t": "Inventory Management",
+        "gallery.admin_prod_p": "Manage product catalogs and detailed inventory.",
+        "gallery.admin_add_t": "Add New Product",
+        "gallery.admin_add_p": "Professional multi-step product creation flow.",
+        "gallery.admin_brand_t": "Brand Management",
+        "gallery.admin_brand_p": "Administer brands and partner lists.",
+        "gallery.admin_promo_t": "Marketing Campaigns",
+        "gallery.admin_promo_p": "Create and manage flexible discounts and offers.",
+        "gallery.report_eyebrow": "05. Coordination & Reports",
+        "gallery.report_title": "Tracking & In-depth Analytics",
+        "gallery.admin_order_t": "Order Management",
+        "gallery.admin_order_p": "Track status and real-time processing workflow.",
+        "gallery.admin_detail_t": "Waybill Details",
+        "gallery.admin_detail_p": "Detailed payment, shipping, and processing history.",
+        "gallery.admin_report_t": "Statistical Reports",
+        "gallery.admin_report_p": "Revenue growth charts and customer behavior analysis.",
+        "gallery.admin_deep_t": "Deep Analytics",
+        "gallery.admin_deep_p": "Detailed data on top sellers and marketing effectiveness.",
+        "gallery.admin_export_t": "Excel/PDF Export",
+        "gallery.admin_export_p": "Data extraction for reporting and accounting.",
+        "arch.eyebrow": "06. System Architecture",
+        "arch.title": "Modern Microservices Platform",
+        "arch.lead": "Built on an Event-Driven architecture ensuring high scalability and performance.",
+        "arch.s1_t": "Microservices",
+        "arch.s1_p": "Decoupled into 8+ independent services: Auth, Product, Order, Payment, Shipping...",
+        "arch.s2_t": "Event-Driven",
+        "arch.s2_p": "Using Apache Kafka for async communication and Saga Pattern for distributed transactions.",
+        "arch.s3_t": "Security First",
+        "arch.s3_p": "Multi-layer security with Keycloak OAuth2/OIDC, API Gateway, and encryption.",
+        "process.title": "07. Development Process",
+        "process.s1_h": "Analysis & Design",
+        "process.s1_d": "21 days",
+        "process.s1_l1": "Design microservices ERD (8+ services).",
+        "process.s1_l2": "Build professional Design System.",
+        "process.s2_h": "Backend Construction",
+        "process.s2_d": "30 days",
+        "process.s2_l1": "Deploy Spring Boot Microservices.",
+        "process.s2_l2": "Configure Keycloak, Kafka & API Gateway.",
+        "process.s3_h": "Frontend Development",
+        "process.s3_d": "25 ngày",
+        "process.s3_l1": "Build User App (React + Vite).",
+        "process.s3_l2": "Optimize Performance & Experience.",
+        "footer.subtitle": "Elevate your beauty today!"
+      }
+    };
+
+    function switchLang(lang) {
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', (btn.innerText.includes('Việt') && lang === 'vi') || (btn.innerText.includes('English') && lang === 'en'));
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+      
+      document.documentElement.lang = lang;
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          } else {
+             entry.target.classList.remove("visible");
+          }
+        });
+      }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+      document.querySelectorAll(".reveal").forEach(el => {
+        observer.observe(el);
+      });
+    });
+  </script>
+</body>
+
+</html>
