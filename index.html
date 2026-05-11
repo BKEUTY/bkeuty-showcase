@@ -396,6 +396,34 @@
           <p data-i18n="arch.s3_p">Bảo mật đa lớp với Keycloak OAuth2/OIDC, API Gateway và cơ chế mã hóa dữ liệu nhạy cảm.</p>
         </div>
       </div>
+
+      <!-- TECHNICAL VISUALIZATION -->
+      <div class="tech-viz-container reveal">
+        <div class="tech-viz-card">
+          <header class="tech-viz-header">
+            <h3 data-i18n="arch.viz_title">Sơ đồ kiến trúc triển khai</h3>
+            <p data-i18n="arch.viz_desc">Mô hình hóa sự tương tác giữa các dịch vụ và hạ tầng đám mây AWS.</p>
+          </header>
+          <div class="tech-viz-image-wrapper">
+            <img src="img/system_architecture.png" alt="System Architecture" class="tech-viz-img">
+            <div class="tech-viz-overlay">
+              <span data-i18n="arch.viz_zoom">Click để xem chi tiết</span>
+            </div>
+          </div>
+        </div>
+        <div class="tech-viz-card">
+          <header class="tech-viz-header">
+            <h3 data-i18n="arch.saga_title">Luồng giao dịch Saga</h3>
+            <p data-i18n="arch.saga_desc">Cơ chế đảm bảo tính nhất quán dữ liệu qua Kafka Choreography.</p>
+          </header>
+          <div class="tech-viz-image-wrapper">
+            <img src="img/saga_architecture.png" alt="Saga Pattern" class="tech-viz-img">
+            <div class="tech-viz-overlay">
+              <span data-i18n="arch.viz_zoom">Click để xem chi tiết</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -446,6 +474,12 @@
       </span>
     </div>
   </section>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <img id="lightbox-img" src="" alt="Lightbox Image">
+  </div>
 
   <script>
     const translations = {
@@ -525,6 +559,11 @@
         "arch.s2_p": "Sử dụng Apache Kafka để giao tiếp bất đồng bộ và triển khai Saga Pattern cho giao dịch phân tán.",
         "arch.s3_t": "Security First",
         "arch.s3_p": "Bảo mật đa lớp với Keycloak OAuth2/OIDC, API Gateway và cơ chế mã hóa dữ liệu nhạy cảm.",
+        "arch.viz_title": "Sơ đồ kiến trúc triển khai",
+        "arch.viz_desc": "Mô hình hóa sự tương tác giữa các dịch vụ và hạ tầng đám mây AWS.",
+        "arch.saga_title": "Luồng giao dịch Saga",
+        "arch.saga_desc": "Cơ chế đảm bảo tính nhất quán dữ liệu qua Kafka Choreography.",
+        "arch.viz_zoom": "Click để xem chi tiết",
         "process.title": "07. Quy trình phát triển",
         "process.s1_h": "Phân tích & Thiết kế",
         "process.s1_d": "21 ngày",
@@ -616,6 +655,11 @@
         "arch.s2_p": "Using Apache Kafka for async communication and Saga Pattern for distributed transactions.",
         "arch.s3_t": "Security First",
         "arch.s3_p": "Multi-layer security with Keycloak OAuth2/OIDC, API Gateway, and encryption.",
+        "arch.viz_title": "Deployment Architecture Diagram",
+        "arch.viz_desc": "Modeling interactions between services and AWS cloud infrastructure.",
+        "arch.saga_title": "Saga Transaction Flow",
+        "arch.saga_desc": "Data consistency mechanism via Kafka Choreography.",
+        "arch.viz_zoom": "Click to view details",
         "process.title": "07. Development Process",
         "process.s1_h": "Analysis & Design",
         "process.s1_d": "21 days",
@@ -673,7 +717,84 @@
       document.querySelectorAll(".reveal").forEach(el => {
         observer.observe(el);
       });
+
+      const containers = document.querySelectorAll('.gallery-card, .tech-viz-card, .main-screenshot');
+      containers.forEach(el => {
+        el.style.cursor = 'zoom-in';
+        el.addEventListener('click', (e) => {
+          const img = el.tagName === 'IMG' ? el : el.querySelector('img');
+          if (img) openLightbox(img.src);
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+      });
     });
+
+    let zoomScale = 1;
+    let isDragging = false;
+    let startX, startY, translateX = 0, translateY = 0;
+
+    function openLightbox(src) {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      lightboxImg.src = src;
+      zoomScale = 1;
+      translateX = 0;
+      translateY = 0;
+      updateTransform();
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      const lightbox = document.getElementById('lightbox');
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function updateTransform() {
+      const img = document.getElementById('lightbox-img');
+      img.style.transform = `translate(${translateX}px, ${translateY}px) scale(${zoomScale})`;
+      img.style.cursor = zoomScale > 1 ? (isDragging ? 'grabbing' : 'grab') : 'zoom-in';
+    }
+
+    const img = document.getElementById('lightbox-img');
+    img.draggable = false;
+
+    img.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY > 0 ? -0.2 : 0.2;
+      zoomScale = Math.min(Math.max(1, zoomScale + delta), 4);
+      if (zoomScale === 1) { translateX = 0; translateY = 0; }
+      updateTransform();
+    });
+
+    img.onmousedown = (e) => {
+      if (zoomScale > 1) {
+        isDragging = true;
+        startX = e.clientX - translateX;
+        startY = e.clientY - translateY;
+        updateTransform();
+      }
+      e.preventDefault();
+    };
+
+    window.onmousemove = (e) => {
+      if (isDragging) {
+        translateX = e.clientX - startX;
+        translateY = e.clientY - startY;
+        updateTransform();
+      }
+    };
+
+    window.onmouseup = () => {
+      isDragging = false;
+      updateTransform();
+    };
+
+    img.onclick = (e) => e.stopPropagation();
   </script>
 </body>
 
